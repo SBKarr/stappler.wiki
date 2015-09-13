@@ -49,20 +49,32 @@ You can use stappler as a shared library, or you can integrate your code into st
     STAPPLER_ROOT = path/to/stappler
     LOCAL_ROOT = . # root for your sources and includes
 
-    LOCAL_OUTDIR := proj.linux/build  # dir to store output files (object files, libraries, executables)
-    LOCAL_OUTPUT_EXECUTABLE := $(LOCAL_OUTDIR)/myapp  # your application executable (if you build an executable)
-    LOCAL_OUTPUT_LIBRARY := $(LOCAL_OUTDIR)/mylib.so  # your library (if you build a library)
+    # dir to store output files (object files, libraries, executables)
+    LOCAL_OUTDIR := proj.linux/build 
+
+    # your application executable (if you build an executable)
+    LOCAL_OUTPUT_EXECUTABLE := $(LOCAL_OUTDIR)/myapp
+
+    # your library (if you build a library)
+    LOCAL_OUTPUT_LIBRARY := $(LOCAL_OUTDIR)/mylib.so
     
-    LOCAL_TOOLKIT := material  # toolkit to use
+    # toolkit to use (material|stappler|cli|spmin)
+    LOCAL_TOOLKIT := material
 
     LOCAL_CFLAGS :=  # additional flags for compiler
     LOCAL_LIBS :=  # additional flags for linker
     
-    LOCAL_SRCS_DIRS :=  Classes/GUI Classes/Tools # recursive source dirs (all *.c and *.cpp in this dirs will be compiled
-    LOCAL_SRCS_OBJS := Classes/AppDelegate.cpp # single files to compile
+    # recursive source dirs (all *.c and *.cpp in this dirs will be compiled
+    LOCAL_SRCS_DIRS :=  Classes/GUI Classes/Tools
 
-    LOCAL_INCLUDES_DIRS := Classes # recursive include directories
-    LOCAL_INCLUDES_OBJS := # single include directories
+    # single files to compile
+    LOCAL_SRCS_OBJS := Classes/AppDelegate.cpp
+
+    # recursive include directories
+    LOCAL_INCLUDES_DIRS := Classes
+
+    # single include directories
+    LOCAL_INCLUDES_OBJS := 
 
     # you can define custom main file, if you build an executable
     # if you want to use default main file (platform/linux/SPMain.cpp), you should not define LOCAL_MAIN
