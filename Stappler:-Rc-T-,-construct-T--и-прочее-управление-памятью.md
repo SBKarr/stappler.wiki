@@ -84,9 +84,9 @@ void makeAndAddNode(cocos2d::Node *parent) {
 }
 
 void switchOwner(cocos2d::Node *node, cocos2d::Node *newParent) {
-Rc<cocos2d::Node> nodeRef = node; // Захватываем node, счётчик ссылок увеличивается
-nodeRef->removeFromParent(); // Счётчик ссылок уменьшится, но не упадёт ниже 1 c помощью Rc
-newParent->addChild(nodeRef); // Счётчик ссылок увеличится
-// nodeRef выходит из области видимости и уменьшает счётчик ссылок на 1
+	Rc<cocos2d::Node> nodeRef = node; // Захватываем node, счётчик ссылок увеличивается
+	nodeRef->removeFromParent(); // Счётчик ссылок уменьшится, но не упадёт ниже 1 c помощью Rc
+	newParent->addChild(nodeRef); // Счётчик ссылок увеличится
+	// nodeRef выходит из области видимости и уменьшает счётчик ссылок на 1
 }
 ```
